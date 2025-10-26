@@ -1,6 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const mongodb = require('./db/connect');
+const errorHandler = require('./middleware/errorHandler');
 
 const port = process.env.PORT || 8080;
 const app = express();
@@ -13,7 +14,8 @@ app
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     next();
   })
-  .use('/', require('./routes'));
+  .use('/', require('./routes'))
+  .use(errorHandler);
 
 mongodb.initDb((err) => {
   if (err) {
